@@ -3,14 +3,14 @@ from datetime import datetime
 
 
 class Project(BaseModel):
-    id: int | None = Field(ge=1)
-    name: str = Field(min_length=1, max_length=200)
-    description: str = Field(min_length=1, max_length=2000)
-    technologies: list[str] = Field(min_length=1)
-    problem_statement: str = Field(min_length=1, max_length=1000)
-    repository_url: str | None = Field(default=None)
-    rating: int = Field(ge=1, le=5)
-    added_at: datetime | None = Field()
+    id: int | None = Field(default=None, ge=1)
+    name: str = Field(min_length=1, max_length=200, examples=["Predykcja odejść klientów"])
+    description: str = Field(min_length=1, max_length=2000, examples=["Model XGBoost do analizy churnu."])
+    technologies: list[str] = Field(min_length=1, examples=[["Python", "Pandas", "XGBoost"]])
+    problem_statement: str = Field(min_length=1, max_length=1000, examples=["Ograniczenie strat wynikających z nadmiernych zapasów oraz braków towaru na półkach."])
+    repository_url: str | None = Field(default=None, examples=["https://github.com/example/demand-forecasting"])
+    rating: int = Field(ge=1, le=5, examples=[5])
+    added_at: datetime | None = Field(default=None)
 
     @field_validator("name", "description", "problem_statement")
     @classmethod
