@@ -1,9 +1,12 @@
 import streamlit as st
 import pandas as pd
+import matplotlib.pyplot as plt
+import plotly.express as px
 
-st.title("PS09 - STREAMLIT", text_alignment="center")
+st.title("PS09.1 - STREAMLIT", text_alignment="center")
 
 df = pd.read_csv("przetwarzanie-wizualizacja/dane/kalimati_tarkari_dataset.csv")
+df["Date"] = pd.to_datetime(df["Date"]).dt.date
 
 products = df["Commodity"].unique().tolist()
 prod = st.selectbox("Wybierz produkt: ", products, index=None)
@@ -25,6 +28,17 @@ if prod:
     )
 
     if st.button("Filtruj", type="primary", width="stretch"):
-        st.dataframe(df.loc[(df["Commodity"] == prod) & (df["Date"] >= date_from) & (df["Date"] <= date_to)])
+        df_prod = df.loc[(df["Commodity"] == prod) & (df["Date"] >= date_from) & (df["Date"] <= date_to)]
+        st.dataframe(df_prod, hide_index=True)
+
+        fig, ax = plt.subplots(figsize=(10, 8))
+        ax.plot(df_prod["Date"], df_prod["Average"])
+        ax.set_title("Wykres średniej ceny dla danego produktu w czasie")
+        ax.set_xlabel("Data")
+        ax.set_ylabel("Średnia cena")
+        st.pyplot(fig)
+
+        fig = px.line(df_prod, x="Date", y="Average")
+        st.plotly_chart(fig)
     else:
-        st.dataframe(df.loc[df["Commodity"] == prod])
+        st.dataframe(df.loc[df["Commodity"] == prod], hide_index=True)
