@@ -1,5 +1,5 @@
 import numpy as np
-
+from scipy.optimize import linprog
 
 def _format_value(val, decimals=4, max_denominator=10000):
     """Formatuje pojedynczą wartość liczbową z oczyszczeniem szumu numerycznego."""
@@ -120,14 +120,13 @@ def simplex(
         minimize      - True dla minimalizacji, False dla maksymalizacji
         include_slack - True, aby zwrócić również zmienne dopełniające (np. x9..x13)
         decimals      - dokładność zaokrąglenia w sformatowanej tabeli
-        as_fractions  - True, aby wyświetlać wartości w tabeli jako ułamki zwykłe
         table_format  - format tabeli: "plain", "markdown" lub "latex"
 
     Zwraca:
         x               - optymalne rozwiązanie (wektor długości n lub n + m)
         z               - optymalna wartość funkcji celu
         tableau         - końcowa tablica sympleksowa (np.ndarray)
-        formatted_table - sformatowana tablica gotowa do przepisania do sprawozdania
+        formatted_table - sformatowana tablica
     """
     c = np.array(c, dtype=float)
     A = np.array(A, dtype=float)
@@ -268,3 +267,46 @@ print(f"\nWartość funkcji celu z* = {z:.3f}")
 
 print("\n=== KOŃCOWA TABLICA SYMPLEKSOWA ===")
 print(tabela_str)
+
+# Dane zadania: min (-2*x1 - 3*x2) przy ograniczeniach A * x <= b, x >= 0
+c_min = [-2, -3]
+A = [
+    [1, 3],
+    [2, 6],
+]
+b = [8, 14]
+
+# =========================================================
+# ZADANIE 3 (ZESTAW 7)
+# =========================================================
+c_min = [-2, -3]
+A_zad3 = [
+    [1, 3],
+    [2, 6],
+]
+b_zad3 = [8, 14]
+
+# 1. Metoda sympleks (z wykorzystaniem minimize=True i rozpakowaniem 4 wartości)
+x_simplex, f_simplex, _, _ = simplex(c_min, A_zad3, b_zad3, minimize=True)
+
+# 2. Metoda punktu wewnętrznego (domyślnie minimalizacja oraz x >= 0)
+res_ipm = linprog(c_min, A_ub=A_zad3, b_ub=b_zad3, method="highs-ipm")
+x_ipm = res_ipm.x
+f_ipm = res_ipm.fun
+
+# 3. Wyświetlenie tabeli porównawczej (formatowanie do 3 miejsc po przecinku)
+wyniki = [
+    ("Metoda sympleks (sympleks.py)", x_simplex[0], x_simplex[1], f_simplex),
+    ("Punkt wewnętrzny (linprog)", x_ipm[0], x_ipm[1], f_ipm),
+]
+
+header = f"{'Metoda':<32} | {'x1*':>10} | {'x2*':>10} | {'min f(x*)':>12}"
+separator = "-" * len(header)
+
+print("\n=== PORÓWNANIE METOD (ZADANIE 3, ZESTAW 7) ===")
+print(separator)
+print(header)
+print(separator)
+for nazwa, x1, x2, f_val in wyniki:
+    print(f"{nazwa:<32} | {x1:>10.3f} | {x2:>10.3f} | {f_val:>12.3f}")
+print(separator)
