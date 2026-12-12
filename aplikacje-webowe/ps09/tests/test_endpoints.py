@@ -110,3 +110,5 @@ async def test_projects_count_and_technologies(client: AsyncClient):
     tech_res = await client.get("/api/technologies")
     assert tech_res.status_code == 200
     assert tech_res.json() == ["FastAPI", "NumPy", "Python", "SciPy"]
+
+    

@@ -176,3 +176,4 @@ async def seed_initial_data(db: AsyncSession) -> None:
 
     for proj in initial_projects:
         await create_project(db, proj)
+

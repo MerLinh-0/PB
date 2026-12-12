@@ -7,7 +7,7 @@ from exceptions import DuplicateProjectException
 from models import ProjectDB
 
 
-class ProjectBase(BaseModel):
+class Project(BaseModel):
     name: str = Field(min_length=1, max_length=200, examples=["Predykcja odejść klientów"])
     description: str = Field(min_length=1, max_length=2000, examples=["Model XGBoost do analizy churnu."])
     technologies: list[str] = Field(min_length=1, examples=[["Python", "Pandas", "XGBoost"]])
@@ -77,15 +77,15 @@ class ProjectBase(BaseModel):
             raise DuplicateProjectException(self.name)
 
 
-class ProjectCreate(ProjectBase):
+class ProjectCreate(Project):
     pass
 
 
-class ProjectUpdate(ProjectBase):
+class ProjectUpdate(Project):
     pass
 
 
-class ProjectResponse(ProjectBase):
+class ProjectResponse(Project):
     id: int
     added_at: datetime
 
