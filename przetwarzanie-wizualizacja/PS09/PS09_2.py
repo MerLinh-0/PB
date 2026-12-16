@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import plotly.express as px
 
-st.title("PS09.1 - STREAMLIT", text_alignment="center")
+st.title("PS09.2 - STREAMLIT", text_alignment="center")
 
 df = pd.read_csv("przetwarzanie-wizualizacja/dane/kalimati_tarkari_dataset.csv")
 df["Date"] = pd.to_datetime(df["Date"]).dt.date

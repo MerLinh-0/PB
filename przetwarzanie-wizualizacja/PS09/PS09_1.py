@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-st.title("PS09.2 - STREAMLIT", text_alignment="center")
+st.title("PS09.1 - STREAMLIT", text_alignment="center")
 
 file = st.file_uploader("Wybierz plik CSV", type=["csv"])
 if file:
