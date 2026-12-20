@@ -5,7 +5,7 @@ import pandas as pd
 def load_data(file):
     return pd.read_csv(file)
 
-file = st.file_uploader("Wybierz plik CSV", type==['csv'])
+file = st.file_uploader("Wybierz plik CSV", type=['csv'])
 
 if file is not None:
     df = load_data(file)
